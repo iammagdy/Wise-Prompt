@@ -1,0 +1,3 @@
+## 2024-05-30 - [Web Crawler Queue Optimization]
+**Learning:** In the `recursive_crawl` function, using a standard Python list for the queue and checking containment with `full_url not in queue` scales terribly (O(n²)) when the number of links on a page is large. Furthermore, executing `urlparse(full_url).netloc` for every link *before* checking if the URL has already been visited or queued wastes significant CPU cycles.
+**Action:** Always use `collections.deque` for queues where elements are popped from the front. Maintain an auxiliary `set` (e.g., `queued_urls`) for O(1) containment checks. Order conditions in loops so that fast O(1) checks (`not in visited`) happen before expensive string parsing operations (`urlparse`).
