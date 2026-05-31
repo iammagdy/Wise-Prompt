@@ -1,0 +1,3 @@
+## 2026-05-31 - Fast O(1) lookups in queue and delayed URL parsing
+**Learning:** In crawler benchmarks with heavy queue load, O(N) list containment operations (`full_url not in queue`) and popping from the front (`queue.pop(0)`) cause severe execution time spikes. Furthermore, performing expensive string operations like `urlparse(full_url).netloc` before O(1) membership checks wastes significant CPU time.
+**Action:** Use `collections.deque` for O(1) left-pops and maintain an auxiliary `set` (`queued_urls`) for O(1) membership checks. Always perform fast set membership checks (`url not in visited and url not in queued_urls`) before expensive parsing functions like `urlparse`.
