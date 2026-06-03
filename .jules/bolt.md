@@ -1,0 +1,3 @@
+## 2024-06-03 - [Fast Membership Checks Before Expensive URL Parsing]
+**Learning:** In crawler loops with heavy queue loads, O(N) list containment and `pop(0)` operations cause significant execution time spikes. Furthermore, executing expensive string parsing operations like `urlparse(url).netloc` inside loops before performing fast O(1) set membership checks drastically increases runtime.
+**Action:** Always use `collections.deque` for O(1) pops and an auxiliary `set` for O(1) lookups instead of lists. Also, structure conditional logic to perform fast O(1) checks (e.g., `url not in visited`) before more expensive operations like parsing strings or accessing URL properties.
