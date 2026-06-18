@@ -1,0 +1,3 @@
+## 2024-05-24 - [O(n) list containment operations mask expensive algorithm times in queue processing]
+**Learning:** Using `full_url not in queue` on a Python list turns into an O(N) lookup. When scanning large numbers of URLs, this exponentially blows up loop execution times (e.g. going from 0.4s to 26s). In addition, running expensive string operations like `urlparse(url)` before doing the fast membership check wastes CPU time on strings we are going to drop anyway.
+**Action:** For loops that check queue inclusion, always use an auxiliary `set()` to do O(1) containment checks instead of checking a `list`. Put the O(1) containment checks before any parsing logic. Also, use `collections.deque` instead of `list` for the queue so that `popleft()` is O(1) rather than O(N).
