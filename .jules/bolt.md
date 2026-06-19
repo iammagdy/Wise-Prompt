@@ -1,0 +1,3 @@
+## 2025-03-05 - O(1) Operations Over Expensive Parsing in Queues
+**Learning:** In URL crawling loops with heavy link loads, performing O(N) list operations like `queue.pop(0)` and `url in queue` causes extreme performance degradation. Combining this with expensive string parsing (`urlparse`) *before* caching lookups dramatically slows down processing (e.g., from milliseconds to >30 seconds).
+**Action:** Always use `collections.deque` with an auxiliary `set` for O(1) containment checks when handling queues. Also, reorder condition checks to evaluate fast O(1) cache lookups (`url not in visited`) before expensive string operations.
