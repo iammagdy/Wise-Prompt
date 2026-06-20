@@ -1,0 +1,3 @@
+## 2025-06-20 - [O(n) Scaling Trap in Crawler Queues]
+**Learning:** The legacy crawler queue used `list.pop(0)` and `url in list` checks, which resulted in massive execution time spikes (~76s for a deep scan with 50 pages) due to $O(N^2)$ scaling. Furthermore, performing expensive string operations like `urlparse()` before fast $O(1)$ set checks creates unnecessary overhead on every discarded URL.
+**Action:** When working on queue-based traversal loops, explicitly use `collections.deque` and auxiliary sets for tracking queued state. Ensure short-circuit evaluation places fast $O(1)$ checks before any parsing functions.
