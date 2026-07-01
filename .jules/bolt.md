@@ -1,0 +1,3 @@
+## 2024-07-01 - [O(N) List Queue Bottleneck in Web Crawlers]
+**Learning:** Using Python lists (`[]`) for breadth-first search queues and list containment checks (`url not in queue`) creates severe O(N^2) bottlenecks under load. Additionally, executing expensive string parsing like `urlparse(url).netloc` before fast O(1) set membership checks wastes massive CPU cycles on already-seen links.
+**Action:** Always use `collections.deque` for O(1) pops and maintain a parallel `set` for O(1) queue containment checks. Perform all fast O(1) lookups before executing any heavy string manipulation or parsing.
