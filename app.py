@@ -6,6 +6,7 @@ from PIL import Image
 import json
 import re
 import time
+from collections import deque # Bolt: O(1) pops
 import os
 from datetime import datetime
 from urllib.parse import urljoin, urlparse
@@ -123,7 +124,8 @@ def render_output_console(content):
 
 def recursive_crawl(start_url, max_pages=5):
     visited = set()
-    queue = [start_url]
+    queue = deque([start_url]) # Bolt: Optimized to deque for O(1) pops
+    queued_urls = {start_url} # Bolt: Auxiliary set for O(1) queue containment checks
     combined_text = ""
     site_structure = {} 
     all_assets = {"fonts": set(), "icons": set(), "images": set()}
@@ -138,7 +140,7 @@ def recursive_crawl(start_url, max_pages=5):
     
     while queue and count < max_pages:
         progress_bar.progress(min(int((count / max_pages) * 100), 99))
-        url = queue.pop(0)
+        url = queue.popleft() # Bolt: O(1) pop instead of O(N) list pop
         if url in visited: continue
         
         try:
@@ -184,8 +186,11 @@ def recursive_crawl(start_url, max_pages=5):
             for link in soup.find_all('a', href=True):
                 href = link['href']
                 full_url = urljoin(url, href)
-                if urlparse(full_url).netloc == base_domain and full_url not in visited and full_url not in queue:
-                    queue.append(full_url)
+                # Bolt: Fast O(1) set checks before expensive string parsing
+                if full_url not in visited and full_url not in queued_urls:
+                    if urlparse(full_url).netloc == base_domain:
+                        queue.append(full_url)
+                        queued_urls.add(full_url)
             time.sleep(0.3)
         except: pass
             
