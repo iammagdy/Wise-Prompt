@@ -1,0 +1,3 @@
+## 2024-07-03 - Web Crawler Queue Operations Bottle-neck
+**Learning:** Using a Python `list` for a BFS queue combined with linear containment checks (`not in queue`) and immediate `urlparse` executions caused a significant CPU bottleneck as page depth increased. O(N) operations inside a loop parsing large HTML bodies compound rapidly.
+**Action:** Always use `collections.deque` for FIFO queues in Python. Utilize auxiliary `set` data structures (like `queued_urls`) for O(1) membership checks, and place fast-path boolean checks (`not in set`) *before* executing expensive string or URL parsing functions.
