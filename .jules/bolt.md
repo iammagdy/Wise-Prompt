@@ -1,0 +1,3 @@
+## 2025-03-05 - O(N) List Operations in Recursive Crawl Loops Mask Severe Bottlenecks
+**Learning:** In crawler benchmarks with heavy queue load, O(N) list containment (`in queue`) and `pop(0)` operations cause significant execution time spikes (e.g., taking ~10.4 seconds to process 2000 links per page). Native Python strings and sets must be prioritized for O(1) lookups in high-frequency algorithmic loops.
+**Action:** Switching to `collections.deque` and an auxiliary `set` for queue lookups, and short-circuiting fast O(1) set membership checks *before* expensive string parsing (like `urlparse`), will eliminate quadratic scaling behavior. Always profile algorithmic complexity before submitting web-crawling queues.
