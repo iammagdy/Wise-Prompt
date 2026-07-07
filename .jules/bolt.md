@@ -1,0 +1,3 @@
+## 2024-05-24 - [O(1) Queue Lookups in Recursive Crawl]
+**Learning:** The `recursive_crawl` function used an O(N) list containment check (`full_url not in queue`) and popped from the start of a list (`queue.pop(0)`) causing O(N) shifts. Under heavy queue load, execution time spiked massively. Additionally, running string parsing like `urlparse(url).netloc` before O(1) fast-path checks adds unnecessary overhead.
+**Action:** Switch to `collections.deque` for O(1) pops and maintain an auxiliary `queued_urls` set for O(1) lookups. Reorder loop conditions to perform fast O(1) checks before executing expensive string operations to measurably reduce execution time.
