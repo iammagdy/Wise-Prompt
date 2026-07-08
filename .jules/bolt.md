@@ -1,0 +1,3 @@
+## 2025-03-05 - Optimize web crawler queue and URL parsing
+**Learning:** In crawler benchmarks with heavy queue load, O(N) list containment and pop operations cause significant execution time spikes. Additionally, performing fast O(1) set membership checks (e.g., `url not in visited`) before executing expensive string parsing operations like `urlparse(url).netloc` measurably reduces execution time.
+**Action:** The `recursive_crawl` function in `app.py` is optimized to use `collections.deque` for O(1) pops and a `queued_urls` set for O(1) queue containment checks, replacing legacy O(N) list operations. Also, O(1) membership checks are done prior to calling `urlparse`.
